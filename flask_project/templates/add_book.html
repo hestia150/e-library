@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add New Book – NSPU e-Library</title>
+  <link rel="stylesheet" href="/static/style.css" />
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #6abded;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Container for form and footer */
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input[type="text"], input[type="file"], select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    /* Footer container */
+    .footer-container {
+      max-width: 600px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: center;
+      font-size: 0.9em;
+    }
+
+    .footer-container .back-btn {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      background-color: #007bff;
+      color: #fff;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .footer-container .back-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .footer-container p {
+      margin: 0;
+      color: #555;
+    }
+
+    /* Optional: Responsive tweaks */
+    @media (max-width: 640px) {
+      .container, .footer-container {
+        margin: 20px;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Add Book Form -->
+  <main class="container">
+    <h2>📖 Add New Book</h2>
+
+    <form method="POST" action="{{ url_for('add_book') }}" enctype="multipart/form-data">
+      <label for="title">Title:</label>
+      <input id="title" type="text" name="title" placeholder="Enter book title" required />
+
+      <label for="author">Author:</label>
+      <input id="author" type="text" name="author" placeholder="Enter author name" required />
+
+      <label for="category">Category:</label>
+      <select id="category" name="category" required>
+        <option value="" disabled selected>Select category</option>
+        <option value=""><a href="/categories?category=Myanmar">Myanmar</a></option>
+        <option value=""><a href="/categories?category=English">English</a></option>
+        <option value=""><a href="/categories?category=Computational Mathematics">Computational Mathematics</a></option>
+        <option value=""><a href="/categories?category=Engineering Physics">Engineering Physics</a></option>
+        <option value=""> <a href="/categories?category=Engineering Chemistry">Engineering Chemistry</a></option>
+        <option value=""> <a href="/categories?category=Engineering Chemistry">Engineering Chemistry</a></option>
+         <option value=""><a href="/categories?category=Geology">Geology</a> </option>
+
+          <option value=""><a href="/categories?category=Architecture">Architecture</a> </option>
+           <option value=""><a href="/categories?category=Civil Engineering">Civil Engineering</a> </option>
+            <option value=""> <a href="/categories?category=CEIT">CEIT</a></option>
+             <option value=""><a href="/categories?category=Electronics Communication">Electronics Communication</a> </option>
+
+              <option value="">  <a href="/categories?category=Electrical Power Engineering">Electrical Power Engineering</a></option>
+               <option value=""> <a href="/categories?category=Mechanical Engineering">Mechanical Engineering</a></option>
+                <option value=""> <a href="/categories?category=Agriculture">Agriculture</a></option>
+                 <option value=""><a href="/categories?category=Computer Science">Computer Science</a> </option>
+                  <option value=""> <a href="/categories?category=Information Science">Information Science</a></option>
+                   <option value=""> <a href="/categories?category=Computer Networks & Technology">Computer Networks & Technology</a></option>
+                    <option value=""> <a href="/categories?category=Applied Information Technology">Applied Information Technology</a></option>
+                    <option value=""><a href="/categories?category=Myanmar books">Myanmar books</a> </option>
+                    <option value=""> <a href="/categories?category=English books">English books</a></option>
+                    <option value=""> <a href="/categories?category=Others">Others</a></option>
+                   
+    
+          
+          
+      </select>
+
+      <label for="pdf_file">Upload PDF:</label>
+      <input id="pdf_file" type="file" name="pdf_file" accept=".pdf" />
+
+      <label for="cover_image">Upload Cover Image:</label>
+      <input id="cover_image" type="file" name="cover_image" accept="image/*" />
+
+      <button type="submit">Add Book</button>
+      <a href="javascript:history.back()" class="back-btn">⬅ Back</a>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2025 NSPU Myanmar University</p>
+  </footer>
+
+</body>
+</html>

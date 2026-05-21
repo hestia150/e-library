@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log In - NSPU e-Library</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+  <style>
+    header,
+    footer {
+      background-color: #06172f;
+    }
+  </style>
+</head>
+<body class="login-page">
+  <header>
+    <div class="container">
+      <h1 class="logo">
+        <img src="/static/logo.png" alt="NSPU Logo" class="logo-img" />
+        NSPU e-Library
+      </h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('availablebooks') }}">Available Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% if error %}
+      <div class="error-msg">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/login" class="login-form">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required />
+
+      <button type="submit" class="btn">Log In</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NSPU Myanmar University</p>
+  </footer>
+</body>
+</html>

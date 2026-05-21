@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+  <meta charset="UTF-8" />
+  <title>Search Results – NSPU e-Library</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="/static/logo.png" alt="Logo" class="logo-img" />
+        <h1>NSPU e-Library</h1>
+      </div>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/books">Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>🔍 Search Results for "{{ query }}"</h2>
+
+    <form action="/search" method="get" style="margin-bottom: 20px;">
+      <input
+        type="text"
+        name="q"
+        placeholder="Search again..."
+        value="{{ query }}"
+        required
+        style="padding: 8px; width: 250px;"
+      />
+      <button type="submit" class="btn small">Search</button>
+    </form>
+
+    <!-- 📜 Search History Section -->
+    <h3>Recent Searches</h3>
+    <ul id="history-list"></ul>
+    <button onclick="clearHistory()" id="clear-history-btn" class="btn small" style="display:none;">❌ Clear History</button>
+
+    <!-- 🔍 Search Results -->
+    {% if books %}
+      <div class="book-grid">
+        {% for book in books %}
+        <div class="book-card">
+          <h3>{{ book['title'] }}</h3>
+          <p><strong>Author:</strong> {{ book['author'] }}</p>
+          <p><strong>Category:</strong> {{ book['category'] }}</p>
+          {% if book['filename'] %}
+            <a href="/static/books/{{ book['filename'] }}" target="_blank" class="btn small">📄 View PDF</a>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>No results found for "{{ query }}".</p>
+    {% endif %}
+  </main>
+
+  <footer>
+    <p>© 2025 NSPU Myanmar University</p>
+  </footer>
+
+  <!-- 📜 JS for Search History -->
+  <script>
+    const form = document.querySelector('form');
+    const input = document.querySelector('input[name="q"]');
+    const historyList = document.getElementById('history-list');
+
+    form.addEventListener('submit', function () {
+      let history = JSON.parse(localStorage.getItem('searchHistory')) || [];
+      const query = input.value.trim();
+
+      if (query && !history.includes(query)) {
+        history.unshift(query);
+        if (history.length > 5) history = history.slice(0, 5);
+        localStorage.setItem('searchHistory', JSON.stringify(history));
+      }
+    });
+
+    function displayHistory() {
+      const history = JSON.parse(localStorage.getItem('searchHistory')) || [];
+      historyList.innerHTML = '';
+
+      if (history.length === 0) {
+        historyList.innerHTML = '<li><em>No recent searches.</em></li>';
+        document.getElementById('clear-history-btn').style.display = 'none';
+        return;
+      }
+
+      history.forEach(item => {
+        const li = document.createElement('li');
+        li.innerHTML = `<a href="/search?q=${encodeURIComponent(item)}">${item}</a>`;
+        historyList.appendChild(li);
+      });
+
+      document.getElementById('clear-history-btn').style.display = 'inline-block';
+    }
+
+    function clearHistory() {
+      localStorage.removeItem('searchHistory');
+      displayHistory();
+    }
+
+    displayHistory();
+  </script>
+</body>
+</html>

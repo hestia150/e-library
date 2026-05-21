@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Books in {{ category }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="/static/logo.png" alt="NSPU Logo" class="logo-img">
+        <h1>NSPU e-Library</h1>
+      </div>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/categories-list">Categories</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Books in "{{ category }}"</h2>
+    {% if books %}
+      <ul>
+        {% for book in books %}
+          <li><strong>{{ book['title'] }}</strong> by {{ book['author'] }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No books found in this category.</p>
+    {% endif %}
+  </main>
+
+  <footer>
+    <p>© 2025 NSPU Myanmar University</p>
+  </footer>
+</body>
+</html>

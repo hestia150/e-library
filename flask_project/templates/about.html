@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About - NSPU e-Library</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    :root {
+      --blue-950: #06172f;
+      --blue-800: #073b78;
+      --blue-600: #1464b3;
+      --cyan-100: #d8f3ff;
+      --paper: #f7fbff;
+      --ink: #172235;
+      --gold: #ffc857;
+    }
+
+    body.about-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(6, 23, 47, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 14px 36px rgba(6, 23, 47, 0.18);
+      backdrop-filter: blur(14px);
+    }
+
+    .site-header .container,
+    .about-content {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .site-header .container {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+    }
+
+    .brand span {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .main-nav a,
+    .dropbtn {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      font: inherit;
+      font-weight: 700;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active,
+    .dropbtn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content,
+    .dropdown-submenu-content {
+      position: absolute;
+      min-width: 220px;
+      display: none;
+      padding: 8px;
+      border-radius: 8px;
+      background: #082b59;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.26);
+    }
+
+    .dropdown-content {
+      top: calc(100% + 8px);
+      right: 0;
+    }
+
+    .dropdown-submenu {
+      position: relative;
+    }
+
+    .dropdown-submenu-content {
+      top: 0;
+      right: calc(100% + 8px);
+    }
+
+    .dropdown.open > .dropdown-content,
+    .dropdown-submenu:hover > .dropdown-submenu-content {
+      display: block;
+    }
+
+    .dropdown-content a,
+    .dropdown-submenu-content a {
+      width: 100%;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .about-hero {
+      position: relative;
+      min-height: clamp(420px, 58vw, 620px);
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--blue-950);
+    }
+
+    .photo-slider {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+
+    .photo-slider img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      animation: aboutPhotoFade 15s infinite;
+    }
+
+    .photo-slider img:nth-child(2) {
+      animation-delay: 5s;
+    }
+
+    .photo-slider img:nth-child(3) {
+      animation-delay: 10s;
+    }
+
+    .about-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(6, 23, 47, 0.88), rgba(6, 23, 47, 0.48) 56%, rgba(6, 23, 47, 0.7)),
+        linear-gradient(0deg, rgba(6, 23, 47, 0.88), transparent 36%);
+    }
+
+    @keyframes aboutPhotoFade {
+      0%, 100% { opacity: 0; transform: scale(1.04); }
+      6%, 30% { opacity: 1; }
+      38% { opacity: 0; transform: scale(1.11); }
+    }
+
+    .about-hero-inner {
+      width: min(1120px, calc(100% - 40px));
+      min-height: inherit;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      padding: 64px 0 86px;
+    }
+
+    .about-hero-copy {
+      max-width: 660px;
+      color: #fff;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: #ffe6a3;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 36px;
+      height: 2px;
+      border-radius: 99px;
+      background: var(--gold);
+    }
+
+    .about-hero h1 {
+      margin: 0;
+      font-size: clamp(2.35rem, 5vw, 4.7rem);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .about-hero p {
+      margin: 24px 0 0;
+      max-width: 590px;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 1.08rem;
+      line-height: 1.8;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+      gap: 38px;
+      padding: 64px 0;
+    }
+
+    .about-panel,
+    .stat-list {
+      background: #fff;
+      border: 1px solid #dbe8f4;
+      border-radius: 8px;
+      box-shadow: 0 18px 45px rgba(20, 64, 110, 0.1);
+    }
+
+    .about-panel {
+      padding: clamp(26px, 4vw, 42px);
+    }
+
+    .about-panel h2 {
+      margin: 0 0 18px;
+      color: var(--blue-950);
+      font-size: clamp(1.7rem, 3vw, 2.45rem);
+      line-height: 1.16;
+    }
+
+    .about-panel p {
+      margin: 0 0 18px;
+      color: #3f5067;
+      font-size: 1.02rem;
+      line-height: 1.85;
+    }
+
+    .about-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .stat-list {
+      align-self: start;
+      padding: 24px;
+    }
+
+    .stat-item {
+      padding: 18px 0;
+      border-bottom: 1px solid #e4eef7;
+    }
+
+    .stat-item:first-child {
+      padding-top: 0;
+    }
+
+    .stat-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .stat-item strong {
+      display: block;
+      color: var(--blue-800);
+      font-size: 1.7rem;
+      line-height: 1;
+    }
+
+    .stat-item span {
+      display: block;
+      margin-top: 8px;
+      color: #52647a;
+      font-weight: 700;
+    }
+
+    .site-footer {
+      margin-top: auto;
+      padding: 18px 20px;
+      color: rgba(255, 255, 255, 0.78);
+      text-align: center;
+      background: var(--blue-950);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 880px) {
+      .site-header .container {
+        padding: 14px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .dropdown-content,
+      .dropdown-submenu-content {
+        right: auto;
+        left: 0;
+      }
+
+      .dropdown-submenu-content {
+        top: calc(100% + 8px);
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+        padding: 42px 0;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .main-nav {
+        align-items: stretch;
+      }
+
+      .main-nav a,
+      .dropbtn {
+        padding: 9px 10px;
+      }
+
+      .about-hero-inner {
+        padding: 50px 0 68px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .photo-slider img {
+        animation: none;
+      }
+
+      .photo-slider img:first-child {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body class="about-page">
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="{{ url_for('home') }}">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="NSPU Logo">
+        <span>NSPU e-Library</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}" class="active">About</a>
+        <div class="dropdown">
+          <button class="dropbtn" type="button">E-Library Resources</button>
+          <div class="dropdown-content">
+            <a href="{{ url_for('login') }}">NSPU e-Library</a>
+            <a href="{{ url_for('campus_library_books') }}">Campus Library Books</a>
+            <div class="dropdown-submenu">
+              <a href="#">Free e-books links</a>
+              <div class="dropdown-submenu-content">
+                <a href="https://www.pdfdrive.com/" target="_blank" rel="noopener">PDFDrive</a>
+                <a href="https://el.sindhculture.gov.pk/" target="_blank" rel="noopener">Sindh Culture</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="{{ url_for('availablebooks') }}">Available Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="about-hero" aria-label="About NSPU e-Library">
+      <div class="photo-slider" aria-hidden="true">
+        <img src="{{ url_for('static', filename='slider1.jpg') }}" alt="">
+        <img src="{{ url_for('static', filename='slider2.jpg') }}" alt="">
+        <img src="{{ url_for('static', filename='slider3.jpg') }}" alt="">
+      </div>
+
+      <div class="about-hero-inner">
+        <div class="about-hero-copy">
+          <div class="eyebrow">About the library</div>
+          <h1>Learning resources, available wherever study happens.</h1>
+          <p>
+            NSPU e-Library gives students and educators dependable access to academic
+            books, reference materials, and digital learning support through a clean,
+            easy-to-use online platform.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-content" aria-label="Library mission and highlights">
+      <article class="about-panel">
+        <h2>Built for focused academic discovery.</h2>
+        <p>
+          Our mission is to promote education through technology and make knowledge
+          easier to reach for every learner in the NSPU community.
+        </p>
+        <p>
+          From science textbooks and engineering references to literature, language,
+          culture, and modern research, the library brings essential materials into
+          one organized digital space.
+        </p>
+        <p>
+          The platform is designed to support daily study: browse available books,
+          search by topic, and access resources with less friction.
+        </p>
+      </article>
+
+      <aside class="stat-list" aria-label="Library highlights">
+        <div class="stat-item">
+          <strong>24/7</strong>
+          <span>Digital access</span>
+        </div>
+        <div class="stat-item">
+          <strong>Multi</strong>
+          <span>Subject collections</span>
+        </div>
+        <div class="stat-item">
+          <strong>Fast</strong>
+          <span>Book discovery</span>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 NSPU Myanmar University</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.dropdown .dropbtn').forEach((button) => {
+      button.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const dropdown = button.closest('.dropdown');
+        document.querySelectorAll('.dropdown.open').forEach((openDropdown) => {
+          if (openDropdown !== dropdown) {
+            openDropdown.classList.remove('open');
+          }
+        });
+        dropdown.classList.toggle('open');
+      });
+    });
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.dropdown.open').forEach((dropdown) => {
+        dropdown.classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>

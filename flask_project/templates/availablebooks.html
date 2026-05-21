@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Available Books - NSPU e-Library</title>
+
+  <!-- IMPORTANT: keep static css AFTER internal fixes -->
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+
+  <style>
+    /* RESET */
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      color: #000;
+    }
+
+    header {
+      background-color: #06172f;
+      color: white;
+      padding: 10px 0;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .logo-img {
+      height: 50px;
+      width: auto;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a.active {
+      color: #9ec5ff;
+      text-decoration: underline;
+    }
+
+    /* Dropdown */
+    .dropdown { position: relative; }
+
+    .dropbtn {
+      background: none;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #082b59;
+      min-width: 180px;
+      z-index: 999;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px;
+      text-decoration: none;
+      color: white;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #123c73;
+    }
+
+    .dropdown.open .dropdown-content { display: block; }
+
+    /* Categories */
+    .category-boxes {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .category-boxes a {
+      text-decoration: none;
+      font-size: 13px;
+      padding: 4px 10px;
+      background-color: #f0f0f0;
+      border-radius: 20px;
+      color: #000;
+    }
+
+    .category-boxes a:hover {
+      background-color: #06172f;
+      color: white;
+    }
+
+    .category-boxes a.active {
+      background-color: #06172f;
+      color: white;
+    }
+
+    /* SEARCH */
+    .search-bar {
+      width: 90%;
+      max-width: 1200px;
+      margin: 20px auto;
+      text-align: center;
+    }
+
+    .search-bar input {
+      padding: 8px;
+      width: 70%;
+      max-width: 300px;
+    }
+
+    .search-bar button {
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    /* BOOK GRID FIXES */
+    main.container {
+      padding: 20px 0;
+      display: block; /* FIX text not readable */
+    }
+
+    .book-grid {
+      display: grid; /* FIX flex shrinking issue */
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .book-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* IMAGE FIX (MAIN ISSUE) */
+    .book-cover {
+      width: 100%;
+      height: 240px;            /* FORCE visible height */
+      object-fit: cover;        /* Prevent distortion */
+      display: block;           /* Prevent collapse */
+      border-radius: 8px;
+      background: #eaeaea;
+    }
+
+    .book-title {
+      margin-top: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      color: #000;              /* FIX unreadable text */
+    }
+
+    .book-author {
+      font-size: 13px;
+      color: #555;
+    }
+
+    .login-required-note {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #eef5ff;
+      color: #06172f;
+      font-size: 12px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .login-required-note:hover {
+      background: #dcecff;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      padding: 20px;
+      background-color: #06172f;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo">
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="NSPU Logo" class="logo-img" />
+      NSPU e-Library
+    </div>
+
+    <nav>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('about') }}">About</a>
+
+      <div class="dropdown">
+        <button class="dropbtn">E-Library Resources</button>
+        <div class="dropdown-content">
+          <a href="{{ url_for('login') }}">NSPU e-Library</a>
+          <a href="{{ url_for('campus_library_books') }}">Campus Library Books</a>
+          <a href="https://www.pdfdrive.com/" target="_blank">PDFDrive</a>
+          <a href="https://el.sindhculture.gov.pk/" target="_blank">Sindh Culture</a>
+        </div>
+      </div>
+
+      <a href="{{ url_for('availablebooks') }}" class="active">Available Books</a>
+    </nav>
+
+    <div class="category-boxes">
+      <a href="{{ url_for('availablebooks') }}">All</a>
+      {% for category in categories %}
+        <a href="{{ url_for('categories', category=category) }}" class="{% if selected_category == category %}active{% endif %}">{{ category }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</header>
+
+<div class="search-bar">
+  <form method="get" action="{{ url_for('availablebooks') }}">
+    <input type="text" name="search" placeholder="Search books..." value="{{ request.args.get('search', '') }}">
+    <button type="submit">Search</button>
+  </form>
+</div>
+
+<main class="container">
+  {% if books %}
+    <div class="book-grid">
+      {% for book in books %}
+        <div class="book-card">
+          {% if session.get('username') %}
+            <a href="{{ url_for('static', filename='books/' + book['filename']) }}" target="_blank">
+              <img
+                src="{{ url_for('static', filename='covers/' + (book['cover_image'] if book['cover_image'] else 'download.jfif')) }}"
+                alt="{{ book['title'] }}"
+                class="book-cover"
+                onerror="this.src='{{ url_for('static', filename='covers/download.jfif') }}'"
+              >
+            </a>
+          {% else %}
+            <a href="{{ url_for('login') }}">
+              <img
+                src="{{ url_for('static', filename='covers/' + (book['cover_image'] if book['cover_image'] else 'download.jfif')) }}"
+                alt="{{ book['title'] }}"
+                class="book-cover"
+                onerror="this.src='{{ url_for('static', filename='covers/download.jfif') }}'"
+              >
+            </a>
+            <a href="{{ url_for('login') }}" class="login-required-note">Log in to read</a>
+          {% endif %}
+          <div class="book-title">{{ book['title'] }}</div>
+          <div class="book-author">by {{ book['author'] }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No books available.</p>
+  {% endif %}
+</main>
+
+<footer>
+  <p>&copy; 2026 NSPU Myanmar University</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.dropdown .dropbtn').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const dropdown = button.closest('.dropdown');
+      document.querySelectorAll('.dropdown.open').forEach((openDropdown) => {
+        if (openDropdown !== dropdown) {
+          openDropdown.classList.remove('open');
+        }
+      });
+      dropdown.classList.toggle('open');
+    });
+  });
+
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.dropdown.open').forEach((dropdown) => {
+      dropdown.classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
+
+

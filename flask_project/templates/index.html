@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSPU e-Library</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    :root {
+      --blue-900: #06245c;
+      --blue-700: #0b3d91;
+      --blue-500: #1e6bd6;
+      --ink: #102033;
+      --paper: #f7fbff;
+      --gold: #ffc857;
+    }
+
+    body.homepage {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        linear-gradient(110deg, rgba(6, 18, 43, 0.88), rgba(8, 51, 94, 0.68)),
+        url("{{ url_for('static', filename='home1.jpg') }}") center/cover fixed;
+      color: #fff;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(6, 23, 47, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+    }
+
+    .site-header .container,
+    .hero {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .site-header .container {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+    }
+
+    .brand span {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .main-nav a {
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 8px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropbtn {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.82);
+      font: inherit;
+      font-weight: 700;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .dropbtn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .dropdown-content,
+    .dropdown-submenu-content {
+      position: absolute;
+      min-width: 220px;
+      display: none;
+      padding: 8px;
+      border-radius: 8px;
+      background: #082b59;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.26);
+    }
+
+    .dropdown-content {
+      top: calc(100% + 8px);
+      right: 0;
+    }
+
+    .dropdown-submenu {
+      position: relative;
+    }
+
+    .dropdown-submenu-content {
+      top: 0;
+      right: calc(100% + 8px);
+    }
+
+    .dropdown.open > .dropdown-content,
+    .dropdown-submenu:hover > .dropdown-submenu-content {
+      display: block;
+    }
+
+    .dropdown-content a,
+    .dropdown-submenu-content a {
+      width: 100%;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .hero {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 460px);
+      align-items: center;
+      gap: clamp(36px, 7vw, 84px);
+      padding: clamp(56px, 9vw, 110px) 0;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: #ffe6a3;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 36px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 99px;
+    }
+
+    .hero h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(2.45rem, 5vw, 5.25rem);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 24px 0 0;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 1.08rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 8px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .primary-btn {
+      color: #102033;
+      background: var(--gold);
+      box-shadow: 0 16px 30px rgba(255, 200, 87, 0.25);
+    }
+
+    .secondary-btn {
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .primary-btn:hover,
+    .secondary-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .showcase {
+      min-height: 500px;
+      display: grid;
+      place-items: center;
+      perspective: 1100px;
+      overflow: hidden;
+    }
+
+    .book-orbit {
+      --count: {{ featured_books|length if featured_books else 5 }};
+      position: relative;
+      width: min(82vw, 360px);
+      height: 430px;
+      transform-style: preserve-3d;
+      animation: rotateCoverShowcase 24s linear infinite;
+    }
+
+    .book-orbit:hover {
+      animation-play-state: paused;
+    }
+
+    .orbit-book {
+      position: absolute;
+      inset: 42px 78px;
+      transform:
+        rotateY(calc((360deg / var(--count)) * var(--i)))
+        translateZ(clamp(145px, 24vw, 260px));
+      transform-style: preserve-3d;
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 28px 55px rgba(0, 0, 0, 0.48);
+    }
+
+    .orbit-book img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .orbit-base {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      width: 310px;
+      height: 54px;
+      transform: translateX(-50%) rotateX(72deg);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.28), rgba(30, 107, 214, 0.12) 44%, transparent 70%);
+      filter: blur(2px);
+    }
+
+    @keyframes rotateCoverShowcase {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(-360deg); }
+    }
+
+    .site-footer {
+      margin-top: auto;
+      padding: 18px 20px;
+      color: rgba(255, 255, 255, 0.78);
+      text-align: center;
+      background: rgba(6, 23, 47, 0.94);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 860px) {
+      .site-header .container {
+        padding: 14px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .main-nav {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+
+      .main-nav a {
+        padding: 9px 10px;
+      }
+
+      .dropdown-content,
+      .dropdown-submenu-content {
+        right: auto;
+        left: 0;
+      }
+
+      .dropdown-submenu-content {
+        top: calc(100% + 8px);
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: left;
+        padding-top: 44px;
+      }
+
+      .showcase {
+        min-height: 410px;
+      }
+
+      .book-orbit {
+        width: min(92vw, 310px);
+        height: 360px;
+      }
+
+      .orbit-book {
+        inset: 36px 70px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .book-orbit {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="homepage">
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="{{ url_for('home') }}">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="NSPU Logo">
+        <span>NSPU e-Library</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="{{ url_for('home') }}" class="active">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <div class="dropdown">
+          <button class="dropbtn" type="button">E-Library Resources</button>
+          <div class="dropdown-content">
+            <a href="{{ url_for('login') }}">NSPU e-Library</a>
+            <a href="{{ url_for('campus_library_books') }}">Campus Library Books</a>
+            <div class="dropdown-submenu">
+              <a href="#">Free e-books links</a>
+              <div class="dropdown-submenu-content">
+                <a href="https://www.pdfdrive.com/" target="_blank" rel="noopener">PDFDrive</a>
+                <a href="https://el.sindhculture.gov.pk/" target="_blank" rel="noopener">Sindh Culture</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="{{ url_for('availablebooks') }}">Available Books</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hero">
+    <section class="hero-copy" aria-labelledby="hero-title">
+      <div class="eyebrow">Innovation with integrity</div>
+      <h1 id="hero-title">Welcome to NSPU e-Library</h1>
+      <p>
+        INNOVATION WITH INTEGRITY
+      </p>
+      <div class="hero-actions">
+        {% if session.get('username') %}
+          <a href="{{ url_for('books_page') }}" class="primary-btn">Go to Library</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="primary-btn">Log In</a>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="showcase" aria-label="Rotating book covers">
+      <div class="book-orbit">
+        {% if featured_books %}
+          {% for book in featured_books %}
+            <figure class="orbit-book" style="--i: {{ loop.index0 }};">
+              <img
+                src="{{ url_for('static', filename='covers/' + (book.cover_image or 'download.jfif')) }}"
+                alt="{{ book.title or 'Book cover' }}">
+            </figure>
+          {% endfor %}
+        {% else %}
+          {% set fallback_covers = ['eng_grammar.jpg', 'eng_volcab.png', 'networking.webp', 'IETS13.webp', '9780521875035i.jpg'] %}
+          {% for cover in fallback_covers %}
+            <figure class="orbit-book" style="--i: {{ loop.index0 }};">
+              <img src="{{ url_for('static', filename='covers/' + cover) }}" alt="Featured book cover">
+            </figure>
+          {% endfor %}
+        {% endif %}
+        <div class="orbit-base" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 NSPU Myanmar University</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.dropdown .dropbtn').forEach((button) => {
+      button.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const dropdown = button.closest('.dropdown');
+        document.querySelectorAll('.dropdown.open').forEach((openDropdown) => {
+          if (openDropdown !== dropdown) {
+            openDropdown.classList.remove('open');
+          }
+        });
+        dropdown.classList.toggle('open');
+      });
+    });
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.dropdown.open').forEach((dropdown) => {
+        dropdown.classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>
